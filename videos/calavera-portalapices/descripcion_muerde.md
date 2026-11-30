@@ -1,5 +1,7 @@
 # Descripción: calavera portalápices, "¿Muerde?"
 
+Programado en Metricool para el martes 1 de diciembre de 2026 a las 10:00 (Instagram y TikTok), con la portada `portada_muerde.jpg`.
+
 ## Instagram
 
 ¿Muerde? 💀 Tranquilo, solo guarda bolis.
