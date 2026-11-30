@@ -1,6 +1,6 @@
 # Descripción: calavera portalápices, "Nadie toca mis bolis"
 
-Programado en Metricool para el lunes 30 de noviembre de 2026 a las 20:00 (Instagram y TikTok), con la portada `portada_calavera.jpg`.
+Programado en Metricool para el lunes 30 de noviembre de 2026 a las 19:00 (Instagram y TikTok), con la portada `portada_calavera.jpg`.
 
 ## Instagram
 
