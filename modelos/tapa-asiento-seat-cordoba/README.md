@@ -86,4 +86,4 @@ python3 generar.py
 ```
 
 `contorno.json` ya está hecho. Para volver a calcarlo, se descarga la foto de omecar y se pasa a `calcar_contorno.py foto.jpg`.
-En `generar.py`, al principio, están el alto total, lo que sobresale la cúpula, los grosores y los diámetros de los agujeros.
+En `generar.py`, al principio, están el alto total, lo que sobresale la cúpula, los grosores y las medidas de los enganches (`PIVOTE`, `PIVOTE_DIENTE`, `PIVOTE_PUNTA`).
