@@ -41,8 +41,8 @@ Vista previa (`salida/tapa_vista.png`), de arriba abajo: cara vista, de canto (m
 
 ### Por detrás
 
-- **3 enganches con dientes** (clips de abeto), uno en cada sitio donde la pieza del vídeo tiene un agujero: allí el enganche está roto. La pieza nueva **no tiene agujeros por delante**. Cada enganche mide 6,5 mm de grueso, con tres dientes de 8,5 mm, y llega casi hasta la cama.
-- **Bloque largo** de la cúpula hacia el enganche de arriba, **un bloque** a la derecha de ese enganche y **otro** junto al segundo, con una **media luna** en relieve encima.
+- **3 agujeros de 7 mm** para los enganches, avellanados por delante y con una torreta detrás. Los enganches **van sueltos** (ver abajo).
+- **Bloque largo** de la cúpula hacia el agujero de arriba, **un bloque** a la derecha de ese agujero y **otro** junto al segundo, con una **media luna** en relieve encima.
 - **Pestaña** pegada al canto de arriba.
 - Cuenco de la cúpula con tetón y nervio redondo.
 - Sin reloj de fecha, número ni `>PE<` (no hacen falta).
@@ -59,13 +59,25 @@ Las alturas salen de proporciones en las fotos y del alto del catálogo, no de u
 |---|---|
 | `tapa_asiento_191881478.3mf` | La pieza con los ajustes de impresión dentro (Kobra 3 V2, boquilla 0,4). |
 | `tapa_asiento_191881478.stl` | La misma pieza, por si el 3MF no se abre bien. |
+| `enganches.3mf` | Placa con 5 enganches sueltos (3 y 2 de repuesto), con sus propios ajustes de impresión. |
+| `enganche.stl` | Un enganche suelto. |
+
+## Enganches (van sueltos)
+
+Cada enganche es un clip con dientes que se mete **por delante** en su agujero: la cabeza queda a ras de la cara vista y los dientes se clavan en el agujero del asiento.
+
+- Cabeza avellanada de 11,8 mm; vástago de 6,6 mm; 10 mm de largo en total.
+- Tres dientes de 8,5 mm cerca de la punta, más estrechos hacia la punta para que entre fácil y no se salga.
+- Una ranura de 1,8 mm parte la punta en dos para que los dientes cedan al pasar por el agujero de la tapa (7 mm) y por el del asiento.
+
+Ajustes de `enganches.3mf`: cabeza abajo y sin soportes, capa de 0,12 mm para que salgan los dientes, 4 perímetros y relleno al 100 %.
 
 ## Ajustes de impresión (ya van dentro del 3MF)
 
 - **Impresora:** Anycubic Kobra 3 V2 0.4 nozzle, perfiles oficiales de OrcaSlicer (`../perfiles-anycubic`).
 - **Proceso:** 0.20mm Standard con estos cambios:
   - cara vista hacia arriba, apoyada en la pared alta;
-  - soportes en árbol solo desde la cama: sostienen el borde bajo (a 5,6 mm de la cama), las puntas de los enganches y la placa, que hace de techo sobre el hueco de detrás;
+  - soportes en árbol solo desde la cama: sostienen el borde bajo (a 5,6 mm de la cama) y la placa, que hace de techo sobre el hueco de detrás;
   - 3 perímetros, 6 capas arriba, relleno al 30 %;
   - borde (brim) de 6 mm por fuera;
   - costura atrás, en el canto de arriba.
@@ -86,4 +98,4 @@ python3 generar.py
 ```
 
 `contorno.json` ya está hecho. Para volver a calcarlo, se descarga la foto de omecar y se pasa a `calcar_contorno.py foto.jpg`.
-En `generar.py`, al principio, están el alto total, lo que sobresale la cúpula, los grosores y las medidas de los enganches (`PIVOTE`, `PIVOTE_DIENTE`, `PIVOTE_PUNTA`).
+En `generar.py`, al principio, están el alto total, lo que sobresale la cúpula, los grosores, el agujero (`AGUJERO`) y las medidas de los enganches (`PIVOTE`, `PIVOTE_DIENTE`, `PIVOTE_LARGO`, `CABEZA`, `RANURA`).

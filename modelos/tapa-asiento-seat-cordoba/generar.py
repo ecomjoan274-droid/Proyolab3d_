@@ -60,15 +60,22 @@ PLACA = 2.2            # grosor de la placa
 FALDON = 1.8           # grosor del borde bajo
 PARED_ALTA = 5.0       # grosor de la pared alta (canto en diagonal y extremo derecho)
 CANTO = 3.0            # radio del redondeo del canto de la cara vista
-PIVOTE = 6.5           # diámetro de los enganches (pivotes con dientes)
-PIVOTE_DIENTE = 8.5    # diámetro de los dientes de los enganches
-PIVOTE_PUNTA = 1.5     # altura de la punta de los enganches sobre la cama
+# Enganches (van sueltos): se meten por delante en su agujero y se clavan en el asiento
+PIVOTE = 6.6           # diámetro del vástago del enganche
+PIVOTE_DIENTE = 8.5    # diámetro de los dientes
+PIVOTE_LARGO = 10.0    # largo del enganche, de la cabeza a la punta (la punta queda donde la del original)
+CABEZA = 11.8          # diámetro de la cabeza (avellanada: queda a ras de la cara vista)
+CABEZA_ALTO = 1.5      # alto de la cabeza
+RANURA = 1.8           # ancho de la ranura que parte la punta, para que los dientes cedan al meterlo
+RANURA_LARGO = 7.0     # largo de la ranura desde la punta
+AGUJERO = 7.0          # agujero de la tapa para el enganche
+TORRETA = 11.0         # diámetro de la torreta de detrás, alrededor de cada agujero
+N_ENGANCHES = 5        # en la placa de enganches: los 3 que hacen falta y 2 de repuesto
 BLOQUE_ALTO = 3.5      # lo que bajan los bloques desde la placa
 
 ANILLO_C = tuple(CALCO["anillo"]["centro"])
 ANILLO_R = CALCO["anillo"]["radio"]
-# Los 3 enganches de detrás: en la foto se ven como agujeros porque en la pieza del vídeo
-# están rotos; la pieza nueva no tiene agujeros, lleva un enganche en cada sitio.
+# Los 3 agujeros de los enganches (van sueltos y se meten por delante)
 ENGANCHES = [tuple(p) for p in CALCO["agujeros"]]
 
 # Detalles de detrás, medidos en la foto de la parte de detrás (con las flechas) y pasados a mm
@@ -97,6 +104,18 @@ PROCESO = {
     "brim_type": "outer_only",             # pieza larga apoyada en un faldón fino: mejor con borde
     "brim_width": "6",
     "seam_position": "back",               # la costura, en el canto de arriba
+}
+# Enganches: piezas pequeñas que trabajan, macizas y con capa fina para que salgan los dientes
+PROCESO_ENGANCHES = {
+    "layer_height": "0.12",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "4",
+    "top_shell_layers": "8",
+    "bottom_shell_layers": "6",
+    "sparse_infill_density": "100%",
+    "enable_support": "0",                 # cabeza abajo: no hace falta soporte
+    "brim_type": "no_brim",
+    "seam_position": "back",
 }
 
 
@@ -155,14 +174,22 @@ def perfil_cupula(R):
     return pts
 
 
-def pivote(c):
-    """Enganche con dientes (clip de abeto): baja de la placa casi hasta la cama. Macizo."""
-    techo = FONDO - PLACA
-    p = cilindro(c, PIVOTE, PIVOTE_PUNTA, techo - PIVOTE_PUNTA + 0.05)
-    for k in range(3):                       # tres dientes cónicos cerca de la punta
-        z0 = PIVOTE_PUNTA + 0.3 + k * 1.6
-        p = p + Manifold.cylinder(1.4, PIVOTE / 2, PIVOTE_DIENTE / 2, 48).translate((c[0], c[1], z0))
-    return p
+def enganche():
+    """Enganche suelto (clip de abeto), boca abajo para imprimirlo: la cabeza apoyada en la
+    cama (z = 0) y el vástago hacia arriba. Los dientes se estrechan hacia la punta (entra
+    fácil y no se sale) y la ranura parte la punta en dos para que cedan al meterlo."""
+    r_c, r_v = CABEZA / 2, PIVOTE / 2
+    e = Manifold.cylinder(0.4, r_c, r_c, 96)                                 # borde recto de la cabeza
+    e = e + Manifold.cylinder(CABEZA_ALTO - 0.4, r_c, r_v, 96).translate((0, 0, 0.4))   # avellanado
+    e = e + Manifold.cylinder(PIVOTE_LARGO - CABEZA_ALTO + 0.01, r_v, r_v, 64).translate((0, 0, CABEZA_ALTO - 0.01))
+    for k in range(3):                       # tres dientes cerca de la punta, por debajo de la torreta
+        z0 = PIVOTE_LARGO - 0.3 - 1.2 - k * 1.4
+        e = e + Manifold.cylinder(1.2, PIVOTE_DIENTE / 2, r_v, 64).translate((0, 0, z0))
+    # punta achaflanada
+    e = e - (Manifold.cylinder(2, r_v + 2, r_v + 2, 64) - Manifold.cylinder(2, r_v + 2, r_v - 0.6, 64)).translate((0, 0, PIVOTE_LARGO - 0.6))
+    ranura = Manifold.cube((RANURA, PIVOTE_DIENTE + 2, RANURA_LARGO + 1)).translate(
+        (-RANURA / 2, -(PIVOTE_DIENTE + 2) / 2, PIVOTE_LARGO - RANURA_LARGO))
+    return e - ranura
 
 
 def construir():
@@ -207,9 +234,9 @@ def construir():
     pestanas = unary_union([box(x - g / 2, y - l / 2, x + g / 2, y + l / 2 + 4) for x, y, g, l in PESTANAS])
     carcasa = carcasa + prisma(pestanas.intersection(dentro_faldon), bajo + 0.3, techo - bajo - 0.25)
 
-    # Los 3 enganches con dientes (sin agujero por delante)
-    for p in ENGANCHES:
-        carcasa = carcasa + pivote(p)
+    # Torretas de detrás alrededor de los agujeros de los enganches (altas como el borde bajo)
+    torretas = unary_union([Point(p).buffer(TORRETA / 2, quad_segs=32) for p in ENGANCHES])
+    carcasa = carcasa + prisma(torretas.intersection(dentro_faldon), bajo + 0.8, techo - bajo - 0.75)
 
     # Cúpula sobre la cara vista
     fuera = perfil_cupula(R)
@@ -225,6 +252,13 @@ def construir():
 
     # Tetón en el centro de la cúpula, por dentro
     pieza = pieza + cilindro(c, 9, FONDO + CUPULA_ALTO - PLACA - 3.5, 3.6)
+
+    # Agujeros de los enganches, avellanados por delante para que la cabeza quede a ras
+    for p in ENGANCHES:
+        pieza = pieza - cilindro(p, AGUJERO, -1, ALTO_TOTAL + 2)
+        pieza = pieza - Manifold.cylinder(CABEZA_ALTO - 0.4 + 0.01, AGUJERO / 2, CABEZA / 2 + 0.2, 96).translate(
+            (p[0], p[1], FONDO - (CABEZA_ALTO - 0.4)))
+        pieza = pieza - cilindro(p, CABEZA + 0.4, FONDO, 5, n=96)
 
     # Recorte por la cama (z = 0): todo lo de abajo queda en un mismo plano limpio
     x0, y0, x1, y1 = sil.bounds
@@ -286,7 +320,7 @@ def vista(malla, ruta):
     # De canto, mirando el canto de abajo (el de la muesca), como en la foto de canto:
     # se ve el borde bajo a la izquierda y la pared alta de la muesca a la punta
     canto = render(np.c_[v[:, 0], v[:, 2], -v[:, 1]], f)
-    # Tres cuartos por detrás, para ver los enganches, los bloques y la pared alta
+    # Tres cuartos por detrás, para ver las torretas, los bloques y la pared alta
     r2 = (trimesh.transformations.rotation_matrix(math.radians(-50), [1, 0, 0]) @
           trimesh.transformations.rotation_matrix(math.radians(180), [0, 1, 0]))[:3, :3]
     detras2 = render(v @ r2.T, f)
@@ -317,6 +351,15 @@ def main():
                  [dict(nombre="Tapa asiento 191 881 478", posicion=(CAMA / 2, CAMA / 2),
                        piezas=[("tapa", centrada, 1)])],
                  ajustes=ajustes_proyecto([NEGRO], PROCESO))
+
+    # Enganches sueltos: un STL de uno y una placa con N_ENGANCHES
+    eng = a_trimesh(enganche())
+    eng.export(os.path.join(salida, "enganche.stl"))
+    print(f"enganche: cerrado={eng.is_watertight}, {eng.extents[0]:.1f} x {eng.extents[1]:.1f} x {eng.extents[2]:.1f} mm")
+    paso = CABEZA + 8
+    objetos = [dict(nombre=f"Enganche {i + 1}", posicion=(CAMA / 2 + (i - (N_ENGANCHES - 1) / 2) * paso, CAMA / 2),
+                    piezas=[(f"enganche {i + 1}", eng, 1)]) for i in range(N_ENGANCHES)]
+    escribir_3mf(os.path.join(salida, "enganches.3mf"), objetos, ajustes=ajustes_proyecto([NEGRO], PROCESO_ENGANCHES))
 
 
 if __name__ == "__main__":
