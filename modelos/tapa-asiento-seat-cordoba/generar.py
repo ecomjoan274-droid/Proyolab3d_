@@ -60,21 +60,16 @@ PLACA = 2.2            # grosor de la placa
 FALDON = 1.8           # grosor del borde bajo
 PARED_ALTA = 5.0       # grosor de la pared alta (canto en diagonal y extremo derecho)
 CANTO = 3.0            # radio del redondeo del canto de la cara vista
-AGUJERO_ARRIBA = 5.5   # diámetro del segundo agujero de arriba
-AGUJERO_ABAJO = 4.5    # diámetro del agujero pequeño de abajo
-AGUJERO_PIVOTE = 3.0   # agujero que atraviesa el pivote
-TORRETA = 9.0          # diámetro exterior de las torretas de los agujeros
-PIVOTE = 6.5           # diámetro del pivote con dientes
-PIVOTE_DIENTE = 8.5    # diámetro de los dientes del pivote
-PIVOTE_PUNTA = 1.5     # altura de la punta del pivote sobre la cama
+PIVOTE = 6.5           # diámetro de los enganches (pivotes con dientes)
+PIVOTE_DIENTE = 8.5    # diámetro de los dientes de los enganches
+PIVOTE_PUNTA = 1.5     # altura de la punta de los enganches sobre la cama
 BLOQUE_ALTO = 3.5      # lo que bajan los bloques desde la placa
 
 ANILLO_C = tuple(CALCO["anillo"]["centro"])
 ANILLO_R = CALCO["anillo"]["radio"]
-# Agujeros: el de abajo (y menor), el del pivote (cerca de la cúpula) y el segundo de arriba
-_ag = sorted(CALCO["agujeros"], key=lambda p: p[1])
-AG_ABAJO = tuple(_ag[0])
-AG_PIVOTE, AG_ARRIBA = [tuple(p) for p in sorted(_ag[1:])]
+# Los 3 enganches de detrás: en la foto se ven como agujeros porque en la pieza del vídeo
+# están rotos; la pieza nueva no tiene agujeros, lleva un enganche en cada sitio.
+ENGANCHES = [tuple(p) for p in CALCO["agujeros"]]
 
 # Detalles de detrás, medidos en la foto de la parte de detrás (con las flechas) y pasados a mm
 # vistos desde delante (x de la cúpula a la punta, y de abajo arriba).
@@ -161,7 +156,7 @@ def perfil_cupula(R):
 
 
 def pivote(c):
-    """Pivote con dientes (clip de abeto): baja de la placa casi hasta la cama, hueco por dentro."""
+    """Enganche con dientes (clip de abeto): baja de la placa casi hasta la cama. Macizo."""
     techo = FONDO - PLACA
     p = cilindro(c, PIVOTE, PIVOTE_PUNTA, techo - PIVOTE_PUNTA + 0.05)
     for k in range(3):                       # tres dientes cónicos cerca de la punta
@@ -200,9 +195,6 @@ def construir():
     nervio_anillo = Point(c).buffer(R + 1, quad_segs=64).difference(Point(c).buffer(R - FALDON - 0.8, quad_segs=64))
     carcasa = carcasa + prisma(nervio_anillo.intersection(dentro_faldon), bajo + 0.3, techo - bajo - 0.25)
 
-    # Torretas del agujero de abajo y del segundo de arriba (altas como el borde bajo)
-    torretas = unary_union([Point(p).buffer(TORRETA / 2, quad_segs=32) for p in (AG_ABAJO, AG_ARRIBA)])
-    carcasa = carcasa + prisma(torretas.intersection(dentro_faldon), bajo + 0.3, techo - bajo - 0.25)
 
     # Bloques, media luna y pestaña de detrás
     bloques = unary_union([box(*b) for b in BLOQUES])
@@ -215,8 +207,9 @@ def construir():
     pestanas = unary_union([box(x - g / 2, y - l / 2, x + g / 2, y + l / 2 + 4) for x, y, g, l in PESTANAS])
     carcasa = carcasa + prisma(pestanas.intersection(dentro_faldon), bajo + 0.3, techo - bajo - 0.25)
 
-    # Pivote con dientes en el agujero de arriba que está junto a la cúpula
-    carcasa = carcasa + pivote(AG_PIVOTE)
+    # Los 3 enganches con dientes (sin agujero por delante)
+    for p in ENGANCHES:
+        carcasa = carcasa + pivote(p)
 
     # Cúpula sobre la cara vista
     fuera = perfil_cupula(R)
@@ -232,10 +225,6 @@ def construir():
 
     # Tetón en el centro de la cúpula, por dentro
     pieza = pieza + cilindro(c, 9, FONDO + CUPULA_ALTO - PLACA - 3.5, 3.6)
-
-    # Agujeros
-    for p, d in ((AG_ABAJO, AGUJERO_ABAJO), (AG_ARRIBA, AGUJERO_ARRIBA), (AG_PIVOTE, AGUJERO_PIVOTE)):
-        pieza = pieza - cilindro(p, d, -1, ALTO_TOTAL + 2)
 
     # Recorte por la cama (z = 0): todo lo de abajo queda en un mismo plano limpio
     x0, y0, x1, y1 = sil.bounds
@@ -297,7 +286,7 @@ def vista(malla, ruta):
     # De canto, mirando el canto de abajo (el de la muesca), como en la foto de canto:
     # se ve el borde bajo a la izquierda y la pared alta de la muesca a la punta
     canto = render(np.c_[v[:, 0], v[:, 2], -v[:, 1]], f)
-    # Tres cuartos por detrás, para ver nervios, torretas y la pared de la muesca
+    # Tres cuartos por detrás, para ver los enganches, los bloques y la pared alta
     r2 = (trimesh.transformations.rotation_matrix(math.radians(-50), [1, 0, 0]) @
           trimesh.transformations.rotation_matrix(math.radians(180), [0, 1, 0]))[:3, :3]
     detras2 = render(v @ r2.T, f)
