@@ -1,0 +1,25 @@
+Comprobaciones del llavero Shantay You Stay / Sashay Away (generado por generar.py)
+
+Escala del calco: 15.6 px/mm (logo delantero de 70 mm)
+  [OK] detras_rosa (rosa): malla cerrada, 8548 triángulos, 0.30 g
+  [OK] detras_oro (oro): malla cerrada, 1980 triángulos, 0.01 g
+  [OK] detras_blanco (blanco): malla cerrada, 4908 triángulos, 0.03 g
+  [OK] cuerpo_negro (negro): malla cerrada, 29782 triángulos, 4.80 g
+  [OK] delante_rosa (rosa): malla cerrada, 10196 triángulos, 0.29 g
+  [OK] delante_oro (oro): malla cerrada, 1912 triángulos, 0.01 g
+  [OK] delante_blanco (blanco): malla cerrada, 6972 triángulos, 0.06 g
+  [OK] Medidas: 82.6 × 21.4 × 3.8 mm
+  [OK] Las piezas no se solapan (suma 4433.1 mm³, unión 4433.1 mm³)
+  [OK] El llavero entero es una sola pieza
+  [OK] Orificio Ø5 mm libre
+  [OK] Material alrededor del orificio: 3.08 mm (mínimo 2.5)
+  [OK] delante: los dibujos quedan a 1.57 mm del borde (mínimo 1,0)
+  [OK] delante: trazos de color de al menos 0.6 mm (0 zonas finas)
+  [OK] delante: piezas de color separadas al menos 0.4 mm (0 demasiado juntas)
+  [OK] detras: los dibujos quedan a 1.57 mm del borde (mínimo 1,0)
+  [OK] detras: trazos de color de al menos 0.6 mm (0 zonas finas)
+  [OK] detras: piezas de color separadas al menos 0.4 mm (0 demasiado juntas)
+  [OK] Sin voladizos ni techos sueltos por encima del chaflán: sin soportes (0 caras)
+  [INFO] PLA por color (relleno 100 %, sin purga ni torre): rosa 0.58 g, oro 0.02 g, blanco 0.09 g, negro 4.80 g; total 5.5 g
+
+Resultado: todas las comprobaciones correctas.
