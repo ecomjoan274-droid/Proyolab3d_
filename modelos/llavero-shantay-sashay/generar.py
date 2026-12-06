@@ -333,9 +333,10 @@ def comprobar(piezas, silueta, caras, agujero):
 
 
 # ---------------------------------------------------------------- vistas
-def vista(silueta, polis, ruta, espejo=False, px=24):
+def vista(silueta, polis, ruta, agujero, espejo=False, px=24):
     """Dibujo a color de una cara tal como se ve (la trasera, con el llavero girado)."""
-    sil = affinity.scale(silueta, -1, 1, origin=(0, 0)) if espejo else silueta
+    sil = silueta.difference(Point(agujero).buffer(D_AGUJERO / 2, quad_segs=48))   # el orificio, a la vista
+    sil = affinity.scale(sil, -1, 1, origin=(0, 0)) if espejo else sil
     x0, y0, x1, y1 = sil.bounds
     m = 4
     W, H = int((x1 - x0 + 2 * m) * px), int((y1 - y0 + 2 * m) * px)
@@ -397,8 +398,8 @@ def main():
                  [dict(nombre="Llavero Shantay You Stay - Sashay Away", posicion=(110.0, 127.5), piezas=partes)],
                  ajustes=ajustes_proyecto(COLORES_ACE, PROCESO, torre=(185.0, 160.0)))
 
-    vista(silueta, caras["delante"], os.path.join(SALIDA, "vista_delante.png"))
-    vista(silueta, caras["detras"], os.path.join(SALIDA, "vista_detras.png"), espejo=True)
+    vista(silueta, caras["delante"], os.path.join(SALIDA, "vista_delante.png"), agujero)
+    vista(silueta, caras["detras"], os.path.join(SALIDA, "vista_detras.png"), agujero, espejo=True)
 
     gramos = {c: sum(t.volume for _, t in l) / 1000 * DENSIDAD_PLA for c, l in por_color.items()}
     informe.append("  [INFO] PLA por color (relleno 100 %, sin purga ni torre): " +
