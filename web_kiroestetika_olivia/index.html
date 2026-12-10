@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiroestetika Olivia · Estética y quiromasaje en Alcoi</title>
+  <meta name="description" content="Centro de estética y quiromasaje en Alcoi: manicura, pedicura, lifting de pestañas, tratamientos faciales, masajes, depilación y maquillaje. Pide tu cita.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a href="#inicio" class="logo" data-campo="nombre">Kiroestetika Olivia</a>
+    <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#centro" data-seccion="equipo">El centro</a>
+      <a href="#galeria" data-seccion="galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#" class="boton boton--peq js-reservar">Pedir cita</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- PORTADA -->
+  <section id="inicio" class="portada">
+    <div class="contenedor portada__fila">
+      <div class="portada__texto">
+        <p class="etiqueta" data-campo="lema">Estética y quiromasaje en Alcoi</p>
+        <h1>Tu momento de calma,<br><em>en el centro de Alcoi</em></h1>
+        <p class="portada__desc" data-campo="descripcion"></p>
+        <div class="botones">
+          <a href="#" class="boton js-reservar">Reservar cita</a>
+          <a href="#servicios" class="boton boton--linea">Ver precios</a>
+        </div>
+        <a class="valoracion js-valoracion" href="#opiniones">
+          <span class="estrellas" aria-hidden="true">★★★★★</span>
+          <span><strong class="js-nota"></strong> · <span class="js-resenas"></span></span>
+        </a>
+      </div>
+      <div class="portada__imagen" aria-hidden="true">
+        <div class="portada__arco">
+          <img src="img/portada.jpg" alt="" onerror="this.remove()">
+          <span class="portada__inicial">O</span>
+        </div>
+        <div class="portada__ficha">
+          <span class="punto js-punto"></span>
+          <span class="js-estado">Horario</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTACADOS -->
+  <section class="seccion seccion--alt" data-seccion="destacados">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <p class="etiqueta">Lo más pedido</p>
+        <h2>Favoritos de nuestras clientas</h2>
+      </div>
+      <div class="destacados js-destacados"></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="seccion" data-seccion="servicios">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <p class="etiqueta">Carta de servicios</p>
+        <h2>Tratamientos y precios</h2>
+        <p class="suave">Elige una categoría o busca un tratamiento.</p>
+      </div>
+
+      <div class="filtros">
+        <div class="pestanas js-pestanas" role="tablist" aria-label="Categorías"></div>
+        <label class="buscador">
+          <span class="sr">Buscar tratamiento</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" class="js-buscar" placeholder="Buscar: uñas, lifting, masaje…">
+        </label>
+      </div>
+
+      <p class="categoria-intro js-intro"></p>
+      <ul class="lista-servicios js-servicios"></ul>
+      <p class="sin-resultados js-sin-resultados" hidden>No encontramos ese tratamiento. Escríbenos y te asesoramos.</p>
+    </div>
+  </section>
+
+  <!-- DOMICILIO -->
+  <section class="seccion seccion--banda" data-seccion="domicilio">
+    <div class="contenedor banda">
+      <svg class="banda__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+      <div>
+        <h2 class="js-dom-titulo"></h2>
+        <p class="js-dom-texto"></p>
+      </div>
+      <a href="#" class="boton boton--claro js-whatsapp-dom">Consultar</a>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="centro" class="seccion" data-seccion="equipo">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <p class="etiqueta">El centro</p>
+        <h2>Manos expertas y trato cercano</h2>
+      </div>
+      <div class="equipo js-equipo"></div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="seccion seccion--alt" data-seccion="galeria">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <p class="etiqueta">Galería</p>
+        <h2>Nuestro trabajo</h2>
+        <p class="suave js-insta-texto"></p>
+      </div>
+      <div class="galeria js-galeria"></div>
+    </div>
+  </section>
+
+  <!-- OPINIONES -->
+  <section id="opiniones" class="seccion" data-seccion="opiniones">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <p class="etiqueta">Opiniones</p>
+        <h2 class="js-op-titulo">Lo que dicen de nosotras</h2>
+      </div>
+      <div class="opiniones js-opiniones"></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="seccion seccion--alt">
+    <div class="contenedor contacto">
+      <div class="contacto__datos">
+        <p class="etiqueta">Contacto</p>
+        <h2>Ven a vernos</h2>
+        <address>
+          <strong data-campo="direccion"></strong><br>
+          <span data-campo="ciudad"></span>
+        </address>
+        <div class="contacto__enlaces js-contacto"></div>
+
+        <div data-seccion="horario">
+          <h3>Horario</h3>
+          <table class="horario js-horario"></table>
+          <p class="suave peq" data-campo="avisoHorario"></p>
+        </div>
+      </div>
+      <div class="mapa" data-seccion="mapa">
+        <iframe class="js-mapa" title="Mapa de situación" loading="lazy"></iframe>
+        <a class="mapa__enlace js-mapa-enlace" target="_blank" rel="noopener">Cómo llegar →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <span>© <span class="js-anio"></span> <span data-campo="nombre"></span></span>
+    <span class="js-redes-pie"></span>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-flotante js-whatsapp" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></svg>
+</a>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
