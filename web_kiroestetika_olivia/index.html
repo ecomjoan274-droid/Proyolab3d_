@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kiroestetika Olivia · Estética y quiromasaje en Alcoi</title>
   <meta name="description" content="Centro de estética y quiromasaje en Alcoi: manicura, pedicura, lifting de pestañas, tratamientos faciales, masajes, depilación y maquillaje. Pide tu cita.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
-    <a href="#inicio" class="logo" data-campo="nombre">Kiroestetika Olivia</a>
-    <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <a href="#inicio" class="marca" aria-label="Kiroestetika Olivia, inicio">
+      <img src="img/loto.png" alt="" width="36" height="20">
+      <span class="marca__texto"><span class="marca__olivia">olivia</span><span class="marca__kiro">kiroestétika</span></span>
+    </a>
+    <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
     <nav class="menu" aria-label="Principal">
-      <a href="#servicios">Servicios</a>
+      <a href="#servicios" data-seccion="servicios">Tratamientos</a>
       <a href="#centro" data-seccion="equipo">El centro</a>
       <a href="#galeria" data-seccion="galeria">Galería</a>
       <a href="#contacto">Contacto</a>
@@ -32,77 +35,67 @@
 
   <!-- PORTADA -->
   <section id="inicio" class="portada">
-    <div class="contenedor portada__fila">
-      <div class="portada__texto">
-        <p class="etiqueta" data-campo="lema">Estética y quiromasaje en Alcoi</p>
-        <h1>Tu momento de calma,<br><em>en el centro de Alcoi</em></h1>
-        <p class="portada__desc" data-campo="descripcion"></p>
-        <div class="botones">
-          <a href="#" class="boton js-reservar">Reservar cita</a>
-          <a href="#servicios" class="boton boton--linea">Ver precios</a>
-        </div>
-        <a class="valoracion js-valoracion" href="#opiniones">
-          <span class="estrellas" aria-hidden="true">★★★★★</span>
-          <span><strong class="js-nota"></strong> · <span class="js-resenas"></span></span>
-        </a>
+    <div class="contenedor portada__texto">
+      <img class="portada__logo" src="img/logo.png" alt="Kiroestetika Olivia" width="220" height="184">
+      <p class="etiqueta" data-campo="lema"></p>
+      <h1 data-campo="titular"></h1>
+      <p class="portada__desc" data-campo="descripcion"></p>
+      <div class="botones">
+        <a href="#" class="boton js-reservar">Reservar cita</a>
+        <a href="#servicios" class="boton boton--linea" data-seccion="servicios">Ver tratamientos</a>
       </div>
-      <div class="portada__imagen" aria-hidden="true">
-        <div class="portada__arco">
-          <img src="img/portada.jpg" alt="" onerror="this.remove()">
-          <span class="portada__inicial">O</span>
-        </div>
-        <div class="portada__ficha">
-          <span class="punto js-punto"></span>
-          <span class="js-estado">Horario</span>
-        </div>
+      <div class="portada__datos">
+        <a class="js-valoracion" href="#opiniones"><span class="estrellas" aria-hidden="true">★★★★★</span> <span class="js-valoracion-texto"></span></a>
+        <span class="separador" aria-hidden="true"></span>
+        <span><span class="punto js-punto"></span> <span class="js-estado"></span></span>
       </div>
+    </div>
+    <div class="contenedor">
+      <figure class="portada__foto">
+        <img src="img/portada.jpg" alt="Entrada del centro Kiroestetika Olivia" onerror="this.parentElement.remove()">
+      </figure>
     </div>
   </section>
 
   <!-- DESTACADOS -->
-  <section class="seccion seccion--alt" data-seccion="destacados">
+  <section class="seccion" data-seccion="destacados">
     <div class="contenedor">
       <div class="titulo-seccion">
         <p class="etiqueta">Lo más pedido</p>
-        <h2>Favoritos de nuestras clientas</h2>
+        <h2>Favoritos</h2>
       </div>
       <div class="destacados js-destacados"></div>
     </div>
   </section>
 
   <!-- SERVICIOS -->
-  <section id="servicios" class="seccion" data-seccion="servicios">
+  <section id="servicios" class="seccion seccion--alt" data-seccion="servicios">
     <div class="contenedor">
       <div class="titulo-seccion">
         <p class="etiqueta">Carta de servicios</p>
-        <h2>Tratamientos y precios</h2>
-        <p class="suave">Elige una categoría o busca un tratamiento.</p>
+        <h2>Tratamientos<span class="js-y-precios"> y precios</span></h2>
       </div>
 
-      <div class="filtros">
-        <div class="pestanas js-pestanas" role="tablist" aria-label="Categorías"></div>
-        <label class="buscador">
-          <span class="sr">Buscar tratamiento</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" class="js-buscar" placeholder="Buscar: uñas, lifting, masaje…">
-        </label>
+      <div class="js-carta">
+        <div class="filtros">
+          <div class="pestanas js-pestanas" role="tablist" aria-label="Categorías"></div>
+          <label class="buscador">
+            <span class="sr">Buscar tratamiento</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" class="js-buscar" placeholder="Buscar tratamiento">
+          </label>
+        </div>
+        <p class="categoria-intro js-intro"></p>
+        <ul class="lista-servicios js-servicios"></ul>
+        <p class="sin-resultados js-sin-resultados" hidden>No encontramos ese tratamiento. Escríbenos y te asesoramos.</p>
       </div>
 
-      <p class="categoria-intro js-intro"></p>
-      <ul class="lista-servicios js-servicios"></ul>
-      <p class="sin-resultados js-sin-resultados" hidden>No encontramos ese tratamiento. Escríbenos y te asesoramos.</p>
-    </div>
-  </section>
+      <p class="sin-carta js-sin-carta" hidden>Consulta todos los tratamientos y precios actualizados en nuestra ficha de reservas.</p>
 
-  <!-- DOMICILIO -->
-  <section class="seccion seccion--banda" data-seccion="domicilio">
-    <div class="contenedor banda">
-      <svg class="banda__icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
-      <div>
-        <h2 class="js-dom-titulo"></h2>
-        <p class="js-dom-texto"></p>
+      <div class="carta-pie">
+        <p class="suave peq js-origen-precios"></p>
+        <a href="#" class="boton boton--linea js-booksy" target="_blank" rel="noopener">Reservar en Booksy</a>
       </div>
-      <a href="#" class="boton boton--claro js-whatsapp-dom">Consultar</a>
     </div>
   </section>
 
@@ -111,7 +104,7 @@
     <div class="contenedor">
       <div class="titulo-seccion">
         <p class="etiqueta">El centro</p>
-        <h2>Manos expertas y trato cercano</h2>
+        <h2>Manos expertas, trato cercano</h2>
       </div>
       <div class="equipo js-equipo"></div>
     </div>
@@ -134,7 +127,7 @@
     <div class="contenedor">
       <div class="titulo-seccion">
         <p class="etiqueta">Opiniones</p>
-        <h2 class="js-op-titulo">Lo que dicen de nosotras</h2>
+        <h2>Lo que dicen de nosotras</h2>
       </div>
       <div class="opiniones js-opiniones"></div>
     </div>
@@ -143,15 +136,11 @@
   <!-- CONTACTO -->
   <section id="contacto" class="seccion seccion--alt">
     <div class="contenedor contacto">
-      <div class="contacto__datos">
+      <div>
         <p class="etiqueta">Contacto</p>
         <h2>Ven a vernos</h2>
-        <address>
-          <strong data-campo="direccion"></strong><br>
-          <span data-campo="ciudad"></span>
-        </address>
+        <address><span data-campo="direccion"></span><br><span data-campo="ciudad"></span></address>
         <div class="contacto__enlaces js-contacto"></div>
-
         <div data-seccion="horario">
           <h3>Horario</h3>
           <table class="horario js-horario"></table>
@@ -168,7 +157,7 @@
 
 <footer class="pie">
   <div class="contenedor pie__fila">
-    <span>© <span class="js-anio"></span> <span data-campo="nombre"></span></span>
+    <span class="pie__marca"><img src="img/loto.png" alt="" width="25" height="14"> © <span class="js-anio"></span> Kiroestetika Olivia</span>
     <span class="js-redes-pie"></span>
   </div>
 </footer>
@@ -178,6 +167,7 @@
 </a>
 
 <script src="datos.js"></script>
+<script src="precios-booksy.js" onerror="window.BOOKSY = null"></script>
 <script src="app.js"></script>
 </body>
 </html>

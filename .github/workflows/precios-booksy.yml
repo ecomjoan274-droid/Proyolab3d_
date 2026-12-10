@@ -1,0 +1,37 @@
+# Copia cada día los servicios y precios de Booksy a la web de Kiroestetika Olivia.
+# Si en Booksy no ha cambiado nada, no hace nada. Si Booksy falla, la web conserva
+# los últimos precios y el aviso aparece en la pestaña "Actions" de GitHub.
+name: Precios desde Booksy
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # todos los días a las 5:23 UTC (6:23 / 7:23 en España)
+  workflow_dispatch:         # botón "Run workflow" para actualizar al momento
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Leer Booksy y actualizar precios-booksy.js
+        run: python3 web_kiroestetika_olivia/sincronizar_booksy.py
+
+      - name: Guardar los cambios
+        run: |
+          if git diff --quiet; then
+            echo "Booksy no ha cambiado: nada que guardar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web_kiroestetika_olivia/precios-booksy.js
+          git commit -m "Web Kiroestetika Olivia: precios actualizados desde Booksy"
+          git push
